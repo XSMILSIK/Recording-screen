@@ -23,7 +23,7 @@ def start():
     global proc, log, out, started
     out = FOLDER / f"{datetime.datetime.now():%Y-%m-%d_%H-%M-%S}.mp4"
     cmd = [FFMPEG, "-y", "-thread_queue_size", "512",
-           "-f", "gdigrab", "-framerate", "30", "-i", "desktop"]
+           "-f", "gdigrab", "-framerate", "10000", "-i", "desktop"]
     if mic.get() != NO_MIC:
         cmd += ["-thread_queue_size", "512", "-f", "dshow",
                 "-i", f"audio={mic.get()}", "-c:a", "aac", "-b:a", "160k"]
